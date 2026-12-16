@@ -1,0 +1,15 @@
+@model List<BoardTask>
+@{
+    ViewData["Title"] = "Task Board";
+}
+
+<h2 class="mb-3">Task Board</h2>
+
+<div class="row g-3">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4">
+            <partial name="_TaskCard" model="item" />
+        </div>
+    }
+</div>

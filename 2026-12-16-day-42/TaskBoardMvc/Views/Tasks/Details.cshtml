@@ -1,0 +1,15 @@
+@model BoardTask
+@{
+    ViewData["Title"] = "Task Details";
+}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h2 class="card-title">@Model.Title</h2>
+        <p><strong>ID:</strong> @Model.Id</p>
+        <p><strong>Assignee:</strong> @Model.Assignee</p>
+        <p><strong>Priority:</strong> @Model.Priority</p>
+        <p><strong>Status:</strong> @(Model.IsCompleted ? "Completed" : "In Progress")</p>
+        <a class="btn btn-secondary" href="/board">Back to Board</a>
+    </div>
+</div>
