@@ -1,0 +1,18 @@
+@model List<BoardTask>
+@{
+    ViewData["Title"] = "Task Board";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Task Board</h2>
+    <a class="btn btn-primary" asp-controller="Tasks" asp-action="Create">New Task</a>
+</div>
+
+<div class="row g-3">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4">
+            <partial name="_TaskCard" model="item" />
+        </div>
+    }
+</div>
