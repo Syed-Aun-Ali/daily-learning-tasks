@@ -1,0 +1,5 @@
+C:\Users\MY PC\Documents\GitHub\Daily Learning Tasks\2026-12-14-day-40\Day 40\Day 40\obj\Debug\net8.0\Day 40.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\MY PC\Documents\GitHub\Daily Learning Tasks\2026-12-14-day-40\Day 40\Day 40\obj\Debug\net8.0\Day 40.AssemblyInfoInputs.cache
+C:\Users\MY PC\Documents\GitHub\Daily Learning Tasks\2026-12-14-day-40\Day 40\Day 40\obj\Debug\net8.0\Day 40.AssemblyInfo.cs
+C:\Users\MY PC\Documents\GitHub\Daily Learning Tasks\2026-12-14-day-40\Day 40\Day 40\obj\Debug\net8.0\Day 40.csproj.CoreCompileInputs.cache
+C:\Users\MY PC\Documents\GitHub\Daily Learning Tasks\2026-12-14-day-40\Day 40\Day 40\obj\Debug\net8.0\Day 40.sourcelink.json
