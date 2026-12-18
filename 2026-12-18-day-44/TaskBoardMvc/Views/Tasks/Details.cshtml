@@ -1,0 +1,28 @@
+@model BoardTask
+@{
+    ViewData["Title"] = "Task Details";
+}
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h2 class="card-title">@Model.Title</h2>
+        <p><strong>ID:</strong> @Model.Id</p>
+        <p><strong>Assignee:</strong> @Model.Assignee</p>
+        <p><strong>Priority:</strong> @Model.Priority</p>
+        <p><strong>Status:</strong> @(Model.IsCompleted ? "Completed" : "In Progress")</p>
+
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <a class="btn btn-primary" asp-controller="Tasks" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+            <a class="btn btn-danger" asp-controller="Tasks" asp-action="Delete" asp-route-id="@Model.Id">Delete</a>
+            <form asp-controller="Tasks"
+                  asp-action="ToggleComplete"
+                  asp-route-id="@Model.Id"
+                  method="post">
+                <button type="submit" class="btn btn-success">
+                    @(Model.IsCompleted ? "Mark Open" : "Mark Completed")
+                </button>
+            </form>
+            <a class="btn btn-secondary" asp-controller="Tasks" asp-action="Index">Back to Board</a>
+        </div>
+    </div>
+</div>

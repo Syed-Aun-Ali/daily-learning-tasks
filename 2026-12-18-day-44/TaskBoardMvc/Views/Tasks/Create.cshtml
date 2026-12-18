@@ -1,0 +1,43 @@
+@model BoardTask
+@{
+    ViewData["Title"] = "Create Task";
+}
+
+<h2 class="mb-3">Create New Task</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form asp-controller="Tasks" asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title" class="form-control" placeholder="e.g. Review pull request" />
+                <span asp-validation-for="Title" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Assignee" class="form-label"></label>
+                <input asp-for="Assignee" class="form-control" placeholder="e.g. Bilal" />
+                <span asp-validation-for="Assignee" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Priority" class="form-label"></label>
+                <select asp-for="Priority" class="form-select">
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+            </div>
+
+            <div class="form-check mb-3">
+                <input asp-for="IsCompleted" class="form-check-input" />
+                <label asp-for="IsCompleted" class="form-check-label">Already completed</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Task</button>
+            <a class="btn btn-secondary ms-2" asp-controller="Tasks" asp-action="Index">Cancel</a>
+        </form>
+    </div>
+</div>
