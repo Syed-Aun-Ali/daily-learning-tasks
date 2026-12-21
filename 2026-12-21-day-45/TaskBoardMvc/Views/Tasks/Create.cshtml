@@ -1,0 +1,55 @@
+@model BoardTask
+@{
+    ViewData["Title"] = "Create Task";
+    bool titleErr = ViewData.ModelState[nameof(Model.Title)]?.Errors.Count > 0;
+    bool assigneeErr = ViewData.ModelState[nameof(Model.Assignee)]?.Errors.Count > 0;
+    bool priorityErr = ViewData.ModelState[nameof(Model.Priority)]?.Errors.Count > 0;
+}
+
+<h2 class="mb-3">New Task</h2>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div asp-validation-summary="All" class="alert alert-danger" role="alert"></div>
+        }
+
+        <form asp-controller="Tasks" asp-action="Create" method="post" novalidate>
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label"></label>
+                <input asp-for="Title"
+                       class="form-control @(titleErr ? "is-invalid" : "")"
+                       placeholder="e.g. Review pull request" />
+                <span asp-validation-for="Title" class="invalid-feedback d-block"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Assignee" class="form-label"></label>
+                <input asp-for="Assignee"
+                       class="form-control @(assigneeErr ? "is-invalid" : "")"
+                       placeholder="e.g. Bilal" />
+                <span asp-validation-for="Assignee" class="invalid-feedback d-block"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Priority" class="form-label"></label>
+                <select asp-for="Priority" class="form-select @(priorityErr ? "is-invalid" : "")">
+                    <option value="">-- Select Priority --</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+                <span asp-validation-for="Priority" class="invalid-feedback d-block"></span>
+            </div>
+
+            <div class="form-check mb-3">
+                <input asp-for="IsCompleted" class="form-check-input" />
+                <label asp-for="IsCompleted" class="form-check-label">Already completed</label>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save</button>
+            <a class="btn btn-secondary ms-2" asp-controller="Tasks" asp-action="Index">Cancel</a>
+        </form>
+    </div>
+</div>
